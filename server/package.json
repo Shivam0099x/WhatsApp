@@ -4,7 +4,7 @@
   "description": "",
   "main": "./src/server.js",
   "scripts": {
-    "dev": "nodemon ./src/server.js"
+    "dev": "pnpm dlx nodemon ./src/server.js"
   },
   "keywords": [],
   "author": "",
