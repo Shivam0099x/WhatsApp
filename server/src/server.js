@@ -21,10 +21,10 @@ initSocket(io)
 const startServer = () => {
     connectDB().then(()=>{
         httpServer.listen(env.PORT, ()=>{
-            logger.info({ port: env.PORT }, "Server Is Running Properly ✅");
+            logger.info({ port: env.PORT }, `Server is running on http://localhost:${env.PORT}`);
         })
     }).catch(err=>{
-        logger.error({ error:err }, "Error while running server ❌")
+        logger.error({ error:err }, "Error while running server...")
     })
 }
 

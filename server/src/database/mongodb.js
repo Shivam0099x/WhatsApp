@@ -4,5 +4,5 @@ import logger from "../config/logger.js";
 
 export const connectDB = async () => {
   await mongoose.connect(env.MONGO_URL);
-  logger.info(`Mongodb connected Successfully✅`);
+  logger.info(`Mongodb connected Successfully!!!!!!`);
 }
