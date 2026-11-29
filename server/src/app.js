@@ -4,6 +4,8 @@ import morgan from "morgan"
 import securityMiddleware from './middleware/security.middleware.js'
 import NotFound from './middleware/notFound.middleware.js'
 import ErrorHandler from './middleware/errorHandler.middleware.js'
+import authRouter from "./modules/public/auth/auth.route.js"
+import googleOAuthMiddleware from './middleware/googleOAuth.middleware.js'
 
 export default function createApp (){
     const app = e()
@@ -12,6 +14,7 @@ export default function createApp (){
     app.use(morgan("dev"));
 
     securityMiddleware(app)
+    googleOAuthMiddleware(app)
     app.use(NotFound);
     app.use(ErrorHandler);
 
@@ -24,6 +27,8 @@ export default function createApp (){
             uptime: process.uptime
         })
     })
+
+    app.use("/api/auth", authRouter);
 
 
     return app;
