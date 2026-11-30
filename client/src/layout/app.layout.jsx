@@ -2,7 +2,8 @@ import { Outlet } from "react-router";
 
 const AppLayout = () => {
     return <>
-        <Outlet></Outlet> {/* Childern */}
+        <Outlet>
+        </Outlet> {/* Childern */}
     </>
 }
 

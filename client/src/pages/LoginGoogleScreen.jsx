@@ -1,10 +1,14 @@
 import { BACKEND_URL } from "../utils/env";
 
 const LoginGoogleScreen = () => {
+    const handleGoogleLogin = () => {
+        window.location.href = `${BACKEND_URL}/auth/google`;
+    };
+
     return (
-        <div className="min-h-screen w-full flex items-center justify-center bg-orange-950 bg-gradient-to-br from-orange-900 via-orange-950 to-[#2e0e02] px-4">
-            <div className="w-full max-w-md p-8 rounded-2xl bg-black/30 backdrop-blur-md border border-orange-500/20 shadow-2xl flex flex-col items-center text-center">
-                <div className="w-14 h-14 mb-4 rounded-full bg-orange-600/20 flex items-center justify-center border border-orange-500/30">
+        <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-orange-950 px-4">
+            <div className="w-full max-w-md p-8 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col items-center text-center">
+                <div className="w-14 h-14 mb-4 rounded-full bg-orange-500/15 flex items-center justify-center border border-orange-400/30">
                     <svg
                         className="w-7 h-7 text-orange-400"
                         fill="none"
@@ -23,15 +27,19 @@ const LoginGoogleScreen = () => {
                 <h1 className="text-2xl font-bold text-white mb-2 tracking-tight">
                     Welcome to Chat
                 </h1>
-                <p className="text-orange-200/70 text-sm mb-8">
+                <p className="text-slate-300/80 text-sm mb-8">
                     Sign in with your Google account to continue
                 </p>
 
-                <a
-                    href={`${BACKEND_URL}/auth/google`}
-                    className="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-white hover:bg-neutral-100 text-neutral-800 font-semibold text-sm md:text-base rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 active:scale-[0.98]"
+                <button
+                    type="button"
+                    onClick={handleGoogleLogin}
+                    className="group w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-white hover:bg-neutral-100 text-neutral-800 font-semibold text-sm md:text-base rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-orange-400/60 focus:ring-offset-2 focus:ring-offset-slate-950"
                 >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                    <svg
+                        className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
+                        viewBox="0 0 24 24"
+                    >
                         <path
                             fill="#4285F4"
                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -50,7 +58,7 @@ const LoginGoogleScreen = () => {
                         />
                     </svg>
                     <span>Continue with Google</span>
-                </a>
+                </button>
             </div>
         </div>
     );
