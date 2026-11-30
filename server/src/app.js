@@ -15,8 +15,7 @@ export default function createApp (){
 
     securityMiddleware(app)
     googleOAuthMiddleware(app)
-    app.use(NotFound);
-    app.use(ErrorHandler);
+    
 
 
 
@@ -29,6 +28,9 @@ export default function createApp (){
     })
 
     app.use("/api/auth", authRouter);
+
+    app.use(NotFound);
+    app.use(ErrorHandler);
 
 
     return app;

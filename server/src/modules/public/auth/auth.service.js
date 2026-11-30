@@ -3,7 +3,6 @@ import UserRepo from "../../../repository/user.repository.js"
 import jwt from "jsonwebtoken";
 import env from "../../../config/env.js"
 import { app_config } from "../../../constant/app.constant.js";
-import NotFound from "../../../shared/error/notFound.error.js"
 import UnAuthorize from "../../../shared/error/unAuthorize.error.js";
 
 export default class AuthService {
