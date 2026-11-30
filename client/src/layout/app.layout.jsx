@@ -1,11 +1,9 @@
-import React from 'react'
+import { Outlet } from "react-router";
 
 const AppLayout = () => {
-  return (
-    <div>
-      
-    </div>
-  )
+    return <>
+        <Outlet></Outlet> {/* Childern */}
+    </>
 }
 
-export default AppLayout
+export default AppLayout;
