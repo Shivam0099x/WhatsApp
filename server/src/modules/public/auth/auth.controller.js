@@ -1,9 +1,7 @@
 import AuthService from "./auth.service.js";
 import env from "../../../config/env.js"
 import { app_config } from "../../../constant/app.constant.js";
-import UnAuthorize from "../../../shared/error/unAuthorize.error.js"
 import { buildSuccessResponse } from "../../../shared/utils/buildSuccessResponse.js";
-import NotFound from "../../../shared/error/notFound.error.js";
 
 export default class AuthController {
   constructor() {
@@ -17,11 +15,12 @@ export default class AuthController {
 
     return buildSuccessResponse(res);
   }
+  
 
   async getMe(req, res) {
-
     return buildSuccessResponse(res, "User Verified",  req.user);
   }
+
 
   async GoogleCallback(req, res) {
 
