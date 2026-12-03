@@ -1,75 +1,9 @@
 import { useState } from "react";
+import { SAMPLE_CHATS } from "../data/chatData";
 
-const SAMPLE_CHATS = [
-    {
-        id: 1,
-        type: "user",
-        name: "Aarav Sharma",
-        initials: "AS",
-        lastMessage: "Hey, did you check the latest build?",
-        time: "11:04 AM",
-        unread: 2,
-        online: true,
-    },
-    {
-        id: 2,
-        type: "group",
-        name: "Design & Frontend",
-        initials: "DF",
-        lastSender: "Priya",
-        lastMessage: "Updated the spacing on the login card",
-        time: "10:42 AM",
-        unread: 5,
-        members: 8,
-    },
-    {
-        id: 3,
-        type: "user",
-        name: "Meera Nair",
-        initials: "MN",
-        lastMessage: "Sounds good, let's sync after lunch.",
-        time: "9:15 AM",
-        unread: 0,
-        online: false,
-    },
-    {
-        id: 4,
-        type: "group",
-        name: "Weekend Plan",
-        initials: "WP",
-        lastSender: "Rohan",
-        lastMessage: "Saturday 6 PM works for everyone?",
-        time: "Yesterday",
-        unread: 0,
-        members: 5,
-    },
-    {
-        id: 5,
-        type: "user",
-        name: "Kabir Verma",
-        initials: "KV",
-        lastMessage: "Sent you the notes on email.",
-        time: "Yesterday",
-        unread: 0,
-        online: true,
-    },
-    {
-        id: 6,
-        type: "group",
-        name: "Backend Crew",
-        initials: "BC",
-        lastSender: "Ananya",
-        lastMessage: "OAuth callback is tested and working.",
-        time: "Monday",
-        unread: 1,
-        members: 4,
-    },
-];
-
-const SlideBar = () => {
+const SlideBar = ({ selectedChatId, onSelectChat }) => {
     const [activeTab, setActiveTab] = useState("all");
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedChatId, setSelectedChatId] = useState(1);
 
     const filteredChats = SAMPLE_CHATS.filter((chat) => {
         const matchesTab =
@@ -176,7 +110,7 @@ const SlideBar = () => {
                             <button
                                 key={chat.id}
                                 type="button"
-                                onClick={() => setSelectedChatId(chat.id)}
+                                onClick={() => onSelectChat(chat.id)}
                                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                                     isSelected
                                         ? "bg-orange-600/20 border border-orange-500/30"
